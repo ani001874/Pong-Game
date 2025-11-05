@@ -4,12 +4,13 @@ const player2 = document.querySelector(".player2");
 const gameField = document.querySelector(".field");
 
 //   Get position of  element
-// let  ballX = 0, ballY = 0;
+
 let ballVx = 2;
 let ballVy = 1;
-// console.log(ballX, ballY)
 
-let { x: p1x, y: p1y } = player1.getBoundingClientRect();
+let pvY = 5;
+
+let { x: p1x, y: p1y, height: p2Height } = player1.getBoundingClientRect();
 let { x: p2x, y: p2y } = player2.getBoundingClientRect();
 let {
   x: fieldX,
@@ -19,26 +20,41 @@ let {
 } = gameField.getBoundingClientRect();
 let { x: ballX, y: ballY, width: ballWidth } = ball.getBoundingClientRect();
 
-// console.log(fieldX)
-console.log(ballX);
-console.log(fieldWidth);
-console.log(ballX - fieldX);
-
 //  Get the initial position of the ball
 let balliX = ballX - fieldX;
 ballX = balliX;
+let p2yWrtGf = p2y - fieldY;
 
-// console.log(ballX)
+p2y = p2yWrtGf;
 
-// console.log(p1x,p1y, p2x, p2y)
+//   player2 Movemnet
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") {
+      if (p2y <= fieldHeight - p2Height -10) {
+        p2y += pvY;
+      player2.style.top = `${p2y}px`;
+    }   
+    // console.log("arrowDown", p2y)
+  }
+
+  if(e.key ==="ArrowUp") {
+      if(p2y >= -2) {
+         p2y -= pvY
+         player2.style.top = `${p2y}px`;
+     }
+
+    //  console.log("arrowUp", p2y)
+  }
+});
+
+
+
 
 // Move ball
 
-//  check  collision with field wall
-
 function animate() {
   ballX += ballVx;
-  console.log({ ballX, fieldX });
 
   //  if position of ballis  greater than half of its width
   if (ballX >= -ballWidth / 2) {
@@ -52,12 +68,10 @@ function animate() {
     ballVx *= -1;
   }
 
-
-  if(ballX > fieldWidth + 5) {
+  if (ballX > fieldWidth + 5) {
     ballX = balliX;
     ball.style.left = `${ballX}px`;
-    ballVx *= -1
-
+    ballVx *= -1;
   }
   requestAnimationFrame(animate);
 }
