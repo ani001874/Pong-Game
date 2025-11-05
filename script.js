@@ -5,74 +5,91 @@ const gameField = document.querySelector(".field");
 
 //   Get position of  element
 
-let ballVx = 2;
+let ballVx = 3;
 let ballVy = 1;
 
 let pvY = 5;
 
-let { x: p1x, y: p1y, height: p2Height } = player1.getBoundingClientRect();
-let { x: p2x, y: p2y } = player2.getBoundingClientRect();
-let {
-  x: fieldX,
-  y: fieldY,
-  width: fieldWidth,
-  height: fieldHeight,
-} = gameField.getBoundingClientRect();
-let { x: ballX, y: ballY, width: ballWidth } = ball.getBoundingClientRect();
+let player1Rect = player1.getBoundingClientRect();
+let player2Rect = player2.getBoundingClientRect();
+let field = gameField.getBoundingClientRect();
+let balldim = ball.getBoundingClientRect();
 
 //  Get the initial position of the ball
-let balliX = ballX - fieldX;
-ballX = balliX;
-let p2yWrtGf = p2y - fieldY;
+let balliX = balldim.x - field.x;
 
-p2y = p2yWrtGf;
+let balliY = balldim.y - field.y;
 
+//  Set initial position of the ball  and player
+
+balldim.x = balliX;
+balldim.y = balliY;
+//  For player 2
+
+player2Rect.y = player2Rect.y - field.y;
+player2Rect.x = player2Rect.x - field.x;
+
+//  for player 1
+player1Rect.x = player1Rect.x - field.x;
+player1Rect.y = player1Rect.y - field.y;
 //   player2 Movemnet
 
-document.addEventListener("keydown", (e) => {
+window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown") {
-      if (p2y <= fieldHeight - p2Height -10) {
-        p2y += pvY;
-      player2.style.top = `${p2y}px`;
-    }   
-    // console.log("arrowDown", p2y)
+    if (player2Rect.y <= field.height - player2Rect.height - 10) {
+      player2Rect.y += pvY;
+      player2.style.top = `${player2Rect.y}px`;
+    }
   }
 
-  if(e.key ==="ArrowUp") {
-      if(p2y >= -2) {
-         p2y -= pvY
-         player2.style.top = `${p2y}px`;
-     }
-
-    //  console.log("arrowUp", p2y)
+  if (e.key === "ArrowUp") {
+    if (player2Rect.y >= -2) {
+      player2Rect.y -= pvY;
+      player2.style.top = `${player2Rect.y}px`;
+    }
   }
 });
 
+// Collision ball and player
 
-
+const isCollide = (player, ball) => {
+  if (
+    player.x < ball.x + 15 &&
+    player.x + player.width > ball.x &&
+    player.y < ball.y + ball.height &&
+    player.y + player.height > ball.y
+  ) {
+    return true;
+  }
+};
 
 // Move ball
 
+ballVx *= -1;
 function animate() {
-  ballX += ballVx;
+  balldim.x += ballVx;
+  ball.style.left = `${balldim.x}px`;
 
-  //  if position of ballis  greater than half of its width
-  if (ballX >= -ballWidth / 2) {
-    ball.style.left = `${ballX}px`;
-    // ballX = balliX
-  }
+  //    if position of ballis  greater than half of its width
 
-  if (ballX < -ballWidth / 2 + 5) {
-    ballX = balliX;
-    ball.style.left = `${ballX}px`;
+  if (balldim.x > field.width) {
+    balldim.x = balliX;
+    ball.style.left = `${balldim.x}px`;
     ballVx *= -1;
   }
 
-  if (ballX > fieldWidth + 5) {
-    ballX = balliX;
-    ball.style.left = `${ballX}px`;
-    ballVx *= -1;
+  if (balldim.x < -20) {
+    balldim.x = balliX;
+    ball.style.left = `${balldim.x}px`;
+    ballVx *= 1;
   }
+
+  if (isCollide(player1Rect, balldim) || isCollide(player2Rect, balldim)) {
+    console.log("collision happen!!");
+    ballVx *= -1;
+    ball.style.left = `${balldim.x}px`;
+  }
+
   requestAnimationFrame(animate);
 }
 
