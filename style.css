@@ -5,18 +5,20 @@
 }
 
 body {
-  display: grid;
-  place-items: center;
+  
+  
   height: 100vh;
   background-color: #222;
+  overflow: hidden;
 }
 
 .container {
   width: 75vw;
   height: 150%;
+  margin: 40px auto;
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* align-items: center; */
   position: relative;
 }
 
@@ -27,6 +29,7 @@ body {
   border: 3px solid #eee;
   position: relative;
   background-color:black;
+  overflow: hidden;
   /* z-index: 1000; */
 }
 
@@ -53,6 +56,10 @@ body {
   background-color: #eee;
   position: absolute;
   /* z-index: -1000; */
+  top: 50%;
+  left: 50%;
+  
+  transform: translate(-50%,-50%);
 }
 
 
