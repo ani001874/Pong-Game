@@ -69,3 +69,12 @@ body {
     left: 50%;
     translate: -50% 0;
 }
+
+
+#canvas {
+  border: 2px solid white;
+  margin: 40px auto;
+  display: grid;
+  place-items: center;
+  background-color: black;
+}
