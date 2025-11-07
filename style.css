@@ -41,9 +41,7 @@ body {
   top: 50%;
 }
 
-.player2 {
-  right: 4%;
-}
+
 
 .player1 {
   left: 4%;
@@ -52,7 +50,7 @@ body {
 .ball {
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  /* border-radius: 50%; */
   background-color: #eee;
   position: absolute;
   /* z-index: -1000; */
